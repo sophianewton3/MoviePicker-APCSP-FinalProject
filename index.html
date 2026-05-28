@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Movie Picker</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #1a1a1a; color: white; padding: 50px; }
+        nav { margin-bottom: 40px; }
+        nav a { color: #aaa; margin: 10px; text-decoration: none; }
+        
+        /* Button Styles */
+        .btn { padding: 12px 20px; margin: 8px; cursor: pointer; border: none; border-radius: 8px; color: white; font-weight: bold; font-size: 14px; transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.1); }
+
+        /* Vibe Colors */
+        .romantic { background-color: #ff69b4; }
+        .suspenseful { background-color: #4b0082; }
+        .funny { background-color: #f1c40f; }
+        .adventurous { background-color: #e67e22; }
+        .feel-good { background-color: #2ecc71; }
+        .nostalgic { background-color: #3498db; }
+        .cool { background-color: #34495e; }
+        .moody { background-color: #8e44ad; }
+        .mind-bending { background-color: #c0392b; }
+
+        .result { margin-top: 30px; font-size: 24px; color: white; display: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> | <a href="planning.html">Planning Docs</a>
+    </nav>
+
+    <h1>What's the vibe today?</h1>
+    
+    <button onclick="pickMovie('Romantic')" class="btn romantic">Romantic</button>
+    <button onclick="pickMovie('Suspenseful')" class="btn suspenseful">Suspenseful</button>
+    <button onclick="pickMovie('Funny')" class="btn funny">Funny</button>
+    <button onclick="pickMovie('Adventurous')" class="btn adventurous">Adventurous</button>
+    <button onclick="pickMovie('Feel-Good')" class="btn feel-good">Feel-Good</button>
+    <br>
+    <button onclick="pickMovie('Nostalgic')" class="btn nostalgic">Nostalgic</button>
+    <button onclick="pickMovie('Cool')" class="btn cool">Cool</button>
+    <button onclick="pickMovie('Moody')" class="btn moody">Moody</button>
+    <button onclick="pickMovie('Mind-Bending')" class="btn mind-bending">Mind-Bending</button>
+
+    <div id="movie-result" class="result">
+        <p>Because you're feeling <strong id="display-mood"></strong>, you should watch:</p>
+        <h2 id="display-movie" style="color: white;"></h2>
+    </div>
+
+    <script>
+        // This is your 'Database' moved from Python to JavaScript
+        const movies = {
+            "Romantic": ["The Notebook", "Pride & Prejudice (2005)", "La La Land"],
+            "Suspenseful": ["Gone Girl", "Parasite", "Knives Out"],
+            "Funny": ["Monty Python and the Holy Grail", "The Hangover", "Airplane!"],
+            "Adventurous": ["Indiana Jones", "Empire Strikes Back", "Jurassic Park"],
+            "Feel-Good": ["The Lego Batman Movie", "Clueless", "The Greatest Showman"],
+            "Nostalgic": ["The Goonies", "Back to the Future", "The Lion King"],
+            "Cool": ["John Wick", "The Matrix", "Baby Driver"],
+            "Moody": ["The Batman", "Blade Runner 2049", "Joker"],
+            "Mind-Bending": ["Inception", "Fight Club", "Everything Everywhere All at Once"]
+        };
+
+        function pickMovie(mood) {
+            const movieList = movies[mood];
+            const randomMovie = movieList[Math.floor(Math.random() * movieList.length)];
+            
+            document.getElementById('display-mood').innerText = mood;
+            document.getElementById('display-movie').innerText = randomMovie;
+            document.getElementById('movie-result').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
